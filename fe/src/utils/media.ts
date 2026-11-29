@@ -7,7 +7,9 @@
  *   sí incluye `/api/v1`, así que hay que recortarlo antes de anteponerlo.
  */
 
-const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL as string).replace(/\/api\/v1\/?$/, '');
+// ¿Qué? `?? ''`: sin la variable (p. ej. en el CI, que no tiene .env) queda una ruta
+//   relativa en vez de romper al cargar el módulo.
+const API_ORIGIN = ((import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '').replace(/\/api\/v1\/?$/, '');
 
 export function resolveUploadUrl(relativeUrl: string | null | undefined): string | null {
   if (!relativeUrl) return null;
