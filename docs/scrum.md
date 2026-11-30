@@ -80,11 +80,11 @@ y quien votó más bajo explican su razón y se vuelve a votar hasta llegar a co
 
 | HU | Santiago | Álvaro | Yesid | Juan | Consenso | Discusión |
 |---|---|---|---|---|---|---|
-| HU-009 Agendar cita | 13 | 13 | 13 | | 13 | Cruza mascota, servicio, horario, cupo diario y motor de precios, y congela el precio en la cita: la HU con más reglas |
-| HU-012 Registro de mascota | 8 | 8 | 8 | | 8 | Foto, condiciones de piel sin repetir (otra tabla con restricción única), tamaño calculado por peso y un formulario que limpia los datos antes de enviarlos |
-| HU-016 Carrito y pedido | 5 | 8 | 8 | | 8 | Santiago la veía resuelta con una transacción de Prisma; Álvaro y Yesid recordaron que el stock y el total deben quedar consistentes y que un fallo a mitad no puede dejar el pedido a medias |
-| HU-014 Servicios y tarifario | 8 | 5 | 5 | | 8 | Álvaro y Yesid la veían como tablas de configuración; Santiago explicó que el motor de precios combina especie, tamaño, pelaje, piel y comportamiento, y puede bloquear la cita |
-| HU-001 Registro de cliente | 5 | 5 | 8 | | 5 | Yesid votó más alto por haberla probado en E2E, RegisterForm y el correo con dobles (teléfono, documento, términos, token y fallo del servidor de correo); el resto la vio como validaciones conocidas y se mantuvo en 5 |
+| HU-009 Agendar cita | 13 | 13 | 13 | 13 | 13 | Unánime: cruza mascota, servicio, horario, cupo diario y motor de precios, y congela el precio en la cita; un cambio de regla rompe el contrato con el frontend |
+| HU-012 Registro de mascota | 8 | 8 | 8 | 8 | 8 | Unánime: foto, condiciones de piel sin repetir, tamaño calculado por peso, datos que se limpian antes de enviarlos y permisos distintos para cliente y staff |
+| HU-016 Carrito y pedido | 5 | 8 | 8 | 5 | 8 | Empate 2 a 2: Santiago y Juan la veían resuelta con una transacción de Prisma; Álvaro y Yesid recordaron que el stock y el total deben quedar consistentes y que un fallo a mitad no puede dejar el pedido a medias. Se eligió 8 por ese riesgo |
+| HU-014 Servicios y tarifario | 8 | 5 | 5 | 8 | 8 | Empate 2 a 2: Álvaro y Yesid la veían como tablas de configuración; Santiago y Juan explicaron que de ahí sale el precio de cada cita (especie, tamaño, pelaje, piel y comportamiento) y que un error se nota en todo el sistema. Se eligió 8 |
+| HU-001 Registro de cliente | 5 | 5 | 8 | 5 | 5 | Yesid votó más alto por haberla probado en E2E, RegisterForm y el correo con dobles; el resto la vio como validaciones conocidas que exigen cuidar los casos de error, y se mantuvo en 5 |
 | _(resto de HUs)_ | | | | | ver backlog | |
 
 > El equipo registra aquí sus votos reales. La columna "Consenso" muestra la estimación final
