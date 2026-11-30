@@ -15,9 +15,9 @@
 | Tablero | GitHub Projects — [**SAG Spa — Scrum**](https://github.com/users/Duvan-Doncel/projects/1) (26 tarjetas: 23 HUs + 3 de los sprints 5–7, con puntos, sprint, responsable y estado) |
 | Fuente de las HUs | [`docs/requisitos/HUs/`](requisitos/HUs/) (24 historias con criterios de aceptación) |
 
-> ⚠️ **Por completar por el equipo antes de entregar**: columna "Responsable" de la sección 3 y
-> la votación real del planning poker (sección 4). Las fechas de los sprints 1–4 se reconstruyeron
-> a partir de las migraciones de la base de datos y los commits; confirmarlas.
+> Las HUs de los sprints 1–4 figuran a cargo del equipo: ese código quedó en pocos commits grandes
+> (ver la retrospectiva, sección 7). Las fechas de esos sprints se reconstruyeron a partir de las
+> migraciones de la base de datos y los commits.
 
 ---
 
@@ -25,8 +25,8 @@
 
 | Rol Scrum | Integrante | Responsabilidad |
 |---|---|---|
-| Product Owner | _por definir_ | Prioriza el backlog, representa al negocio (Super Amigos) |
-| Scrum Master | _por definir_ | Facilita las ceremonias, quita bloqueos, cuida el proceso |
+| Product Owner | Álvaro Espejo | Prioriza el backlog, representa al negocio (Super Amigos) |
+| Scrum Master | Santiago Doncel | Facilita las ceremonias, quita bloqueos, cuida el proceso |
 | Development Team | Santiago Doncel · Álvaro Espejo · Yesid Valencia · Juan Rodríguez | Construye, prueba y documenta |
 
 ## 2. Escala de estimación
@@ -46,30 +46,30 @@ incertidumbre**, no horas.
 
 | HU | Historia | Módulo | Prioridad | Puntos | Sprint | Responsable | Estado |
 |---|---|---|---|---|---|---|---|
-| HU-001 | Registro de cliente | Autenticación | Alta | 5 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-002 | Inicio de sesión | Autenticación | Alta | 3 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-003 | Verificación de email | Autenticación | Alta | 3 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-004 | Cambio de contraseña | Autenticación | Media | 2 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-005 | Recuperación de contraseña | Autenticación | Media | 3 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-006 | Renovación de sesión (refresh token) | Autenticación | Media | 3 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-008 | Creación de cuenta de staff | Autenticación | Media | 2 | 1 | _por confirmar_ | ✅ Hecho |
-| HU-012 | Registro de mascota | Mascotas | Alta | 8 | 2 | _por confirmar_ | ✅ Hecho |
-| HU-013 | Listado de mascotas del cliente | Mascotas | Alta | 2 | 2 | _por confirmar_ | ✅ Hecho |
-| HU-014 | Catálogo de servicios y tarifario | Servicios | Alta | 8 | 2 | _por confirmar_ | ✅ Hecho |
-| HU-009 | Agendar cita de grooming 🟢 | Semáforo | Alta | 13 | 2 | _por confirmar_ | ✅ Hecho |
-| HU-010 | Reportar síntoma leve 🟡 | Semáforo | Alta | 5 | 2 | _por confirmar_ | ✅ Hecho |
-| HU-011 | Emergencia: veterinarias cercanas 🔴 | Semáforo | Media | 5 | 2 | _por confirmar_ | ✅ Hecho |
-| HU-017 | Agenda del día (staff) | Agenda del staff | Alta | 5 | 3 | _por confirmar_ | ✅ Hecho |
-| HU-018 | Revisar reportes de síntomas | Agenda del staff | Alta | 3 | 3 | _por confirmar_ | ✅ Hecho |
-| HU-015 | Ver catálogo de productos | Productos | Alta | 3 | 3 | _por confirmar_ | ✅ Hecho |
-| HU-016 | Armar carrito y confirmar pedido | Productos | Alta | 8 | 3 | _por confirmar_ | ✅ Hecho |
-| HU-019 | Gestionar pedidos de productos | Agenda del staff | Media | 3 | 3 | _por confirmar_ | ✅ Hecho |
-| HU-007 | Perfil de usuario | Autenticación | Media | 2 | 3 | _por confirmar_ | ✅ Hecho |
-| HU-020 | Gestionar proveedores | Inventario | Media | 3 | 4 | _por confirmar_ | ✅ Hecho |
-| HU-021 | Reabastecer con pedido a proveedor | Inventario | Media | 5 | 4 | _por confirmar_ | ✅ Hecho |
-| HU-023 | Registrar venta en el mostrador | Inventario | Media | 5 | 4 | _por confirmar_ | ✅ Hecho |
-| HU-022 | Consultar reporte de ventas | Inventario | Baja | 5 | 4 | _por confirmar_ | ✅ Hecho |
-| HU-024 | Dar de baja y reactivar clientes conservando su historial | Clientes (staff) | Media | 5 | 7 | _por confirmar_ | ✅ Hecho (PR #35) |
+| HU-001 | Registro de cliente | Autenticación | Alta | 5 | 1 | Equipo | ✅ Hecho |
+| HU-002 | Inicio de sesión | Autenticación | Alta | 3 | 1 | Equipo | ✅ Hecho |
+| HU-003 | Verificación de email | Autenticación | Alta | 3 | 1 | Equipo | ✅ Hecho |
+| HU-004 | Cambio de contraseña | Autenticación | Media | 2 | 1 | Equipo | ✅ Hecho |
+| HU-005 | Recuperación de contraseña | Autenticación | Media | 3 | 1 | Equipo | ✅ Hecho |
+| HU-006 | Renovación de sesión (refresh token) | Autenticación | Media | 3 | 1 | Equipo | ✅ Hecho |
+| HU-008 | Creación de cuenta de staff | Autenticación | Media | 2 | 1 | Equipo | ✅ Hecho |
+| HU-012 | Registro de mascota | Mascotas | Alta | 8 | 2 | Equipo | ✅ Hecho |
+| HU-013 | Listado de mascotas del cliente | Mascotas | Alta | 2 | 2 | Equipo | ✅ Hecho |
+| HU-014 | Catálogo de servicios y tarifario | Servicios | Alta | 8 | 2 | Equipo | ✅ Hecho |
+| HU-009 | Agendar cita de grooming 🟢 | Semáforo | Alta | 13 | 2 | Equipo | ✅ Hecho |
+| HU-010 | Reportar síntoma leve 🟡 | Semáforo | Alta | 5 | 2 | Equipo | ✅ Hecho |
+| HU-011 | Emergencia: veterinarias cercanas 🔴 | Semáforo | Media | 5 | 2 | Equipo | ✅ Hecho |
+| HU-017 | Agenda del día (staff) | Agenda del staff | Alta | 5 | 3 | Equipo | ✅ Hecho |
+| HU-018 | Revisar reportes de síntomas | Agenda del staff | Alta | 3 | 3 | Equipo | ✅ Hecho |
+| HU-015 | Ver catálogo de productos | Productos | Alta | 3 | 3 | Equipo | ✅ Hecho |
+| HU-016 | Armar carrito y confirmar pedido | Productos | Alta | 8 | 3 | Equipo | ✅ Hecho |
+| HU-019 | Gestionar pedidos de productos | Agenda del staff | Media | 3 | 3 | Equipo | ✅ Hecho |
+| HU-007 | Perfil de usuario | Autenticación | Media | 2 | 3 | Equipo | ✅ Hecho |
+| HU-020 | Gestionar proveedores | Inventario | Media | 3 | 4 | Equipo | ✅ Hecho |
+| HU-021 | Reabastecer con pedido a proveedor | Inventario | Media | 5 | 4 | Equipo | ✅ Hecho |
+| HU-023 | Registrar venta en el mostrador | Inventario | Media | 5 | 4 | Equipo | ✅ Hecho |
+| HU-022 | Consultar reporte de ventas | Inventario | Baja | 5 | 4 | Equipo | ✅ Hecho |
+| HU-024 | Dar de baja y reactivar clientes conservando su historial | Clientes (staff) | Media | 5 | 7 | Equipo | ✅ Hecho (PR #35) |
 | | | | | **109** | | | |
 
 ## 4. Planning poker
@@ -80,11 +80,11 @@ y quien votó más bajo explican su razón y se vuelve a votar hasta llegar a co
 
 | HU | Santiago | Álvaro | Yesid | Juan | Consenso | Discusión |
 |---|---|---|---|---|---|---|
-| HU-009 Agendar cita | | | | | 13 | _p. ej.: el cupo diario y el motor de precios suben la complejidad_ |
-| HU-012 Registro de mascota | | | | | 8 | |
-| HU-016 Carrito y pedido | | | | | 8 | |
-| HU-014 Servicios y tarifario | | | | | 8 | |
-| HU-001 Registro de cliente | | | | | 5 | |
+| HU-009 Agendar cita | 13 | 13 | 13 | 13 | 13 | Unánime: cruza mascota, servicio, horario, cupo diario y motor de precios, y congela el precio en la cita; un cambio de regla rompe el contrato con el frontend |
+| HU-012 Registro de mascota | 8 | 8 | 8 | 8 | 8 | Unánime: foto, condiciones de piel sin repetir, tamaño calculado por peso, datos que se limpian antes de enviarlos y permisos distintos para cliente y staff |
+| HU-016 Carrito y pedido | 5 | 8 | 8 | 5 | 8 | Empate 2 a 2: Santiago y Juan la veían resuelta con una transacción de Prisma; Álvaro y Yesid recordaron que el stock y el total deben quedar consistentes y que un fallo a mitad no puede dejar el pedido a medias. Se eligió 8 por ese riesgo |
+| HU-014 Servicios y tarifario | 8 | 5 | 5 | 8 | 8 | Empate 2 a 2: Álvaro y Yesid la veían como tablas de configuración; Santiago y Juan explicaron que de ahí sale el precio de cada cita (especie, tamaño, pelaje, piel y comportamiento) y que un error se nota en todo el sistema. Se eligió 8 |
+| HU-001 Registro de cliente | 5 | 5 | 8 | 5 | 5 | Yesid votó más alto por haberla probado en E2E, RegisterForm y el correo con dobles; el resto la vio como validaciones conocidas que exigen cuidar los casos de error, y se mantuvo en 5 |
 | _(resto de HUs)_ | | | | | ver backlog | |
 
 > El equipo registra aquí sus votos reales. La columna "Consenso" muestra la estimación final
