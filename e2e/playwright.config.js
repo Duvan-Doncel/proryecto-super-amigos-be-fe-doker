@@ -10,8 +10,12 @@ export default defineConfig({
   },
   reporter: [['list'], ['html', { open: 'never' }]],
   retries: process.env.CI ? 1 : 0,
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
-  // Playwright levanta el frontend; el backend y la BD los levantas tú antes.
+  projects: [
+    // Inicia sesión una vez y guarda la sesión en .auth/ (ver tests/auth.setup.js)
+    { name: 'setup', testMatch: /.*\.setup\.js/ },
+    { name: 'chromium', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+  ],
+  // Playwright levanta el frontend; el backend y la BD los levantas tÃº antes.
   webServer: {
     command: `node node_modules/vite/bin/vite.js --port ${port} --strictPort`,
     cwd: '../fe',
