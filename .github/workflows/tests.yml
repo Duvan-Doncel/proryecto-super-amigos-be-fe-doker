@@ -60,11 +60,8 @@ jobs:
           node-version: "22"
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:generate
-      - name: Unitarias + API (umbral propio de este job, sin BD)
-        run: >
-          pnpm vitest run --project unitarias --project api --coverage
-          --coverage.thresholds.lines=35 --coverage.thresholds.statements=34
-          --coverage.thresholds.functions=24 --coverage.thresholds.branches=19
+      - name: Unitarias + API con BD falsa en memoria (umbral 80% en be/vitest.config.ts)
+        run: pnpm vitest run --project unitarias --project api --coverage
       - name: Integración = skipped (no hay BD en este job)
         run: echo "Pruebas de integración **skipped** en este job (sin BD). Corren en el job integracion." >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
