@@ -45,11 +45,13 @@ export default defineConfig({
       reporter: ['text', 'lcov'],
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/__tests__/**', 'src/types/**', 'src/main.tsx'],
-            thresholds: {
-        lines: 1,
-        functions: 1,
-        statements: 1,
-        branches: 3,
+      // ¿Qué? Umbral mínimo de cobertura (lo pidió el instructor: 80% de líneas).
+      // ¿Para qué? Si alguien agrega código sin pruebas y la cobertura baja, el job "frontend" falla.
+      thresholds: {
+        lines: 80,
+        statements: 78,
+        functions: 70,
+        branches: 62,
       },
     },
   },
