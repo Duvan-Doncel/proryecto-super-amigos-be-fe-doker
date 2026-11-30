@@ -48,5 +48,5 @@ Cada integrante escribe con sus palabras qué le dejó la rotación de capas y q
 |---|---|
 | Álvaro Espejo | La rotación de capas me obligó a probar el mismo módulo de mascotas desde la BD, el API, el front y el E2E, y así entendí cómo un error en una capa se ve en otra; mejoraría revisar cada PR con otro compañero antes de mergear, porque varios entraron sin revisión. |
 | Santiago Doncel | La rotación de capas me llevó a probar el módulo de citas desde el E2E, el front, el API y la BD, y al comparar el contrato real con los dobles del frontend encontré defectos que ninguna capa sola mostraba (un id inválido respondía 500); mejoraría usar el tablero Scrum y hacer commits pequeños desde el primer sprint, y fijar un plazo para revisar cada PR, porque varios esperaron días antes de integrarse. |
-| Yesid Valencia | _pendiente_ |
+| Yesid Valencia | Probar el registro y el correo desde el front, el API y el E2E me ayudó a encontrar errores reales, como que "olvidé mi contraseña" respondía 500 y dejaba saber qué correos existían, o que un nombre con carácter nulo rompía PostgreSQL. Mejoraría tener desde el inicio una forma de levantar el proyecto que funcione en todos los computadores, porque en el mío Docker fallaba al instalar paquetes y perdí tiempo antes de poder revisar los PRs de mis compañeros. |
 | Juan Rodríguez | _pendiente_ |
