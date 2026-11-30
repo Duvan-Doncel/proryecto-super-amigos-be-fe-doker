@@ -23,7 +23,7 @@ Anota la cobertura real al cerrar cada semana. El umbral de la semana siguiente 
 
 | Semana | Frontend (%) | Backend (%) | Umbral configurado para la semana siguiente |
 |---|---|---|---|
-| S1 (línea base) | | | |
+| S1 (línea base) | 1.93 | 57.56 | fe 30 / be 57 |
 | S2 | | | |
 | S3 | | | |
 | S4 | | | |
