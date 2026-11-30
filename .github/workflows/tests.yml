@@ -1,3 +1,5 @@
+# ¿Qué? CI de pruebas: un push lanza cuatro jobs en paralelo, cada uno en su propia máquina.
+# ¿Para qué? frontend, backend, integracion y e2e son los cuatro checks obligatorios del ruleset de main.
 name: tests
 
 on:
@@ -5,7 +7,16 @@ on:
     branches: [main]
   pull_request:
 
+# ¿Qué? Variables comunes del backend (secretos de prueba, nunca los reales).
+env:
+  NODE_ENV: test
+  JWT_ACCESS_SECRET: ci-access-secret-0123456789abcdefghijklmnop
+  JWT_REFRESH_SECRET: ci-refresh-secret-0123456789abcdefghijklmnop
+  MAIL_HOST: localhost
+  MAIL_PORT: "1025"
+
 jobs:
+  # 1) FRONTEND — responsable: Yesid
   frontend:
     runs-on: ubuntu-latest
     defaults:
@@ -20,13 +31,57 @@ jobs:
         with:
           node-version: "22"
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test:coverage
+      - name: Pruebas + cobertura (el umbral vive en fe/vite.config.ts)
+        run: pnpm test:coverage
+      - name: Subir artefacto de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura-frontend
+          path: fe/coverage/
+          if-no-files-found: warn
 
+  # 2) BACKEND — responsable: Juan. Unitarias + API, SIN base de datos.
   backend:
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: be
+    env:
+      # ¿Qué? URL falsa: config.ts exige DATABASE_URL, pero estas pruebas no se conectan nunca.
+      DATABASE_URL: postgresql://sin:bd@localhost:5999/sin_bd
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.0
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "22"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:generate
+      - name: Unitarias + API (umbral propio de este job, sin BD)
+        run: >
+          pnpm vitest run --project unitarias --project api --coverage
+          --coverage.thresholds.lines=35 --coverage.thresholds.statements=34
+          --coverage.thresholds.functions=24 --coverage.thresholds.branches=19
+      - name: Integración = skipped (no hay BD en este job)
+        run: echo "Pruebas de integración **skipped** en este job (sin BD). Corren en el job integracion." >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura-backend
+          path: be/coverage/
+          if-no-files-found: warn
+
+  # 3) INTEGRACIÓN — responsable: Álvaro. Los mismos tests + DATABASE_URL real (PostgreSQL).
+  integracion:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: be
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/groomingspa_test
     services:
       postgres:
         image: postgres:17-alpine
@@ -34,24 +89,12 @@ jobs:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
           POSTGRES_DB: groomingspa_test
-        ports:
-          - 5432:5432
+        ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U test -d groomingspa_test"
-          --health-interval 5s
-          --health-timeout 5s
-          --health-retries 10
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
       mailpit:
         image: axllent/mailpit:latest
-        ports:
-          - 1025:1025
-    env:
-      NODE_ENV: test
-      DATABASE_URL: postgresql://test:test@localhost:5432/groomingspa_test
-      JWT_ACCESS_SECRET: ci-access-secret-0123456789abcdefghijklmnop
-      JWT_REFRESH_SECRET: ci-refresh-secret-0123456789abcdefghijklmnop
-      MAIL_HOST: localhost
-      MAIL_PORT: "1025"
+        ports: ["1025:1025"]
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: pnpm/action-setup@v6.1.0
@@ -63,7 +106,75 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:generate
       - run: pnpm db:migrate
-      - run: pnpm test:coverage
+      - name: Todas las pruebas con BD real (umbral en be/vitest.config.ts)
+        run: pnpm test:coverage
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cobertura-integracion
+          path: be/coverage/
+          if-no-files-found: warn
+
+  # 4) E2E — responsables: Yesid + Santiago. Backend en 2º plano + Playwright.
+  e2e:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql://test:test@localhost:5432/groomingspa_test
+      PORT: "3000"
+      FRONTEND_URL: http://localhost:5173
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: groomingspa_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+      mailpit:
+        image: axllent/mailpit:latest
+        ports: ["1025:1025"]
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: pnpm/action-setup@v6.1.0
+        with:
+          version: 10.28.0
+      - uses: actions/setup-node@v7.0.0
+        with:
+          node-version: "22"
+      - name: Instalar backend y frontend
+        run: |
+          (cd be && pnpm install --frozen-lockfile && pnpm db:generate && pnpm db:migrate)
+          (cd fe && pnpm install --frozen-lockfile)
+          cp fe/.env.example fe/.env
+      - name: Datos de prueba (clienta verificada + servicio activo)
+        run: psql postgresql://test:test@localhost:5432/groomingspa_test -f e2e/seed-ci.sql
+      - name: Backend en segundo plano
+        working-directory: be
+        run: nohup npx tsx src/index.ts > backend.log 2>&1 &
+      - name: Esperar al backend con curl
+        run: |
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/health && exit 0
+            sleep 2
+          done
+          cat be/backend.log; exit 1
+      - name: Instalar Playwright
+        working-directory: e2e
+        run: |
+          npx --yes pnpm@11.18.0 install --frozen-lockfile
+          npx playwright install --with-deps chromium
+      - name: Correr E2E
+        working-directory: e2e
+        run: npx playwright test
+      - name: Subir artefacto del reporte
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporte-playwright
+          path: e2e/playwright-report/
+          if-no-files-found: warn
 
   evidencia-individual:
     runs-on: ubuntu-latest
