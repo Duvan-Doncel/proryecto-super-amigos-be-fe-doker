@@ -25,7 +25,7 @@
 
 | Rol Scrum | Integrante | Responsabilidad |
 |---|---|---|
-| Product Owner | _por definir_ | Prioriza el backlog, representa al negocio (Super Amigos) |
+| Product Owner | Álvaro Espejo | Prioriza el backlog, representa al negocio (Super Amigos) |
 | Scrum Master | Santiago Doncel | Facilita las ceremonias, quita bloqueos, cuida el proceso |
 | Development Team | Santiago Doncel · Álvaro Espejo · Yesid Valencia · Juan Rodríguez | Construye, prueba y documenta |
 
