@@ -99,7 +99,7 @@ test.describe('Mis mascotas con el backend simulado (page.route)', () => {
     await dialog.getByLabel('Especie').selectOption('canina');
     await dialog.getByRole('button', { name: 'Registrar mascota' }).click();
 
-    // Assert — ESTADO: el formulario sigue abierto y muestra el mensaje del API tal cual
+    // Assert — ESTADO: el formulario se oculta y el popup "No se pudo guardar la mascota" muestra el mensaje del API tal cual
     await expect(dialog.getByRole('alert')).toContainText('El peso debe ser mayor a 0.');
     // Assert — COMPORTAMIENTO: se llamó UNA vez al API con el nombre y la especie escritos
     expect(sentBodies).toHaveLength(1);
