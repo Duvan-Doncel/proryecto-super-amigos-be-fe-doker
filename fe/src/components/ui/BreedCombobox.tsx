@@ -213,7 +213,8 @@ export function BreedCombobox({
           </ul>
         )}
       </div>
-      <p className="text-xs text-text-muted">{helpText}</p>
+      {/* ¿Qué? Sin texto de ayuda (p. ej. en un filtro) no se dibuja el párrafo. */}
+      {helpText && <p className="text-xs text-text-muted">{helpText}</p>}
     </div>
   );
 }

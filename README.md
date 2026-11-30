@@ -265,7 +265,7 @@ qué capa cada semana).
 | End-to-end | Playwright | 4 | 6 |
 | **Total** | | **26** | **170** |
 
-**Después de ese corte** se agregaron 40 casos más (PRs #24, #25, #34 y #35): **210 en total**. El detalle está en [`docs/pruebas/informe-pruebas.md`](docs/pruebas/informe-pruebas.md) §1.1.
+**Después de ese corte** se agregaron 56 casos más (PRs #24, #25, #34 y #35): **226 en total**. El detalle está en [`docs/pruebas/informe-pruebas.md`](docs/pruebas/informe-pruebas.md) §1.1.
 
 Módulos cubiertos: autenticación, perfil/staff, mascotas, citas (horario, tope diario,
 disponibilidad), motor de precios y tarifario, proveedores y contrato de errores del API.

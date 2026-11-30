@@ -199,15 +199,21 @@ export function StaffProductsPage() {
           />
         </div>
         <div className="w-44">
-          <InputField maxLength={50}
+          {/* ¿Qué? El filtro usa la misma lista de categorías que el formulario. */}
+          <BreedCombobox
             id="product-category"
+            name="product-category"
             label="Categoría"
             value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
+            onChange={(value) => {
+              setCategory(value);
               setPage(1);
             }}
-            placeholder="Ej: Juguetes"
+            options={[...PRODUCT_CATEGORIES]}
+            placeholder="Todas"
+            clearLabel="Quitar filtro de categoría"
+            emptyMessage={(text) => `Ninguna categoría coincide con “${text}”.`}
+            helpText=""
           />
         </div>
         <div className="w-36">

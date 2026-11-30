@@ -28,7 +28,7 @@ veces**, cada una con un stack distinto y con lo aprendido en la anterior.
 | 1 | Marzo 2026 | **Spring Boot 3.3 + Java 17 + JPA + H2** (BD en memoria) | CRUD de usuarios, clientes y mascotas con validación (`@NotBlank`, `@Email`) |
 | 2 | Mayo 2026 | **Spring Boot 4.0 + Java 21 + JPA + MySQL** + OpenAPI (springdoc) | CRUD de mascotas persistido en MySQL + consumo de API externa (imágenes de perros) con `RestTemplate` |
 | 3 | Junio 2026 | **Node.js + Express 5 (JavaScript) + `pg` + PostgreSQL** | CRUD genérico de clientes, administradores, veterinarias y facturas; login y correo con nodemailer; dashboard |
-| 4 | Agosto – noviembre 2026 | **Node 22 + Express 5 + TypeScript + Prisma 7 + PostgreSQL 17** + React 19 | Sistema completo: 14 módulos, 62 endpoints, 22 tablas, JWT con roles, motor de precios, 210 pruebas automatizadas, Docker y CI |
+| 4 | Agosto – noviembre 2026 | **Node 22 + Express 5 + TypeScript + Prisma 7 + PostgreSQL 17** + React 19 | Sistema completo: 14 módulos, 62 endpoints, 22 tablas, JWT con roles, motor de precios, 226 pruebas automatizadas, Docker y CI |
 
 ## 2. Comparación
 
@@ -46,7 +46,7 @@ veces**, cada una con un stack distinto y con lo aprendido en la anterior.
 | Seguridad HTTP | — | — | CORS abierto | helmet, CORS acotado, rate limit, audit log |
 | Configuración | `application.properties` | Credenciales en el archivo | `.env` sin validar | `.env` **validado con zod** al arrancar (fail-fast) |
 | Documentación API | — | ✅ Swagger automático | — | Markdown manual (62 endpoints) |
-| Pruebas | 1 (contexto) | 1 (contexto) | 0 | **210** (unitarias, integración, E2E) + CI |
+| Pruebas | 1 (contexto) | 1 (contexto) | 0 | **226** (unitarias, integración, E2E) + CI |
 | Despliegue | `mvn spring-boot:run` | `mvn` + MySQL local | `nodemon` | **Docker Compose** (db, mail, be, fe) |
 | Organización del código | Capas (controller/service/repository) | Capas | Rutas + controlador CRUD genérico | **Módulos por dominio** con capas internas |
 
@@ -74,7 +74,7 @@ versión de Drizzle: la elección del ORM también es una decisión de seguridad
 
 1. **Seguridad**: es el único con contraseñas hasheadas, autenticación, roles y errores sin fuga
    de información.
-2. **Confiabilidad**: 210 pruebas automáticas y CI que bloquea un PR si algo se rompe o baja la cobertura.
+2. **Confiabilidad**: 226 pruebas automáticas y CI que bloquea un PR si algo se rompe o baja la cobertura.
 3. **Mantenibilidad**: TypeScript estricto y módulos independientes; un cambio en el esquema
    rompe la compilación antes de llegar al usuario.
 4. **Portabilidad**: con Docker Compose el sistema completo se levanta igual en cualquier equipo.

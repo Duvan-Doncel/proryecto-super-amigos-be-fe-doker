@@ -36,7 +36,7 @@ ejecuta 59).
 unitaria automatizada** — solo las unitarias puras del backend (17) más las del frontend (51)
 suman 68.
 
-### 1.1 Casos agregados después del commit evaluado (27-nov-2026)
+### 1.1 Casos agregados después del commit evaluado (27 y 28-nov-2026)
 
 | PR | Archivo | Casos | Qué verifica |
 |---|---|---|---|
@@ -48,7 +48,13 @@ suman 68.
 | #35 | `dates.test.ts` | 8 (20 ejecuciones) | Fechas que no existen (`2026-02-30`), años fuera de 2020–2100, rangos al revés o demasiado largos → 422 |
 | #35 | `users.test.ts` | +1 | Buscar "Alvaro Espejo": cada palabra filtra más |
 | #34 | `AppointmentPage.test.tsx` | +2 | Preselecciona la mascota que llega por `?mascota=` e ignora un id ajeno |
-| | **Total agregado** | **40** | **170 + 40 = 210 casos distintos** |
+| #35 | `pets.data.test.ts` | +1 | Peso por encima de 999,99 kg → el mensaje sale en español |
+| #34 | `AppointmentPage.test.tsx` | +4 | Popup de resultado al agendar (dato faltante, rechazo del backend con su motivo, éxito con resumen) y aviso de mascota agresiva con WhatsApp en vez de reportar síntoma |
+| #34 | `ProfilePetsPage.test.tsx` | 2 | Popup al registrar mascota: ficha si se guarda; motivo y datos conservados si el backend la rechaza |
+| #34 | `NotificationBell.test.tsx` | 3 | Citas sin confirmar de hoy y de los próximos 6 días, actualización al atender un pendiente y "Todo al día" sin citas |
+| #34 | `InputField.test.tsx` | +3 (5 ejecuciones) | Mayúscula inicial automática, `onChange` con el valor corregido; correo, contraseña y búsqueda sin cambios |
+| #34 | `ProductCategoryField.test.tsx` | 3 | Lista de 12 categorías, filtro al escribir y categoría inventada rechazada |
+| | **Total agregado** | **56** | **170 + 56 = 226 casos distintos** |
 
 ## 2. Cobertura
 
