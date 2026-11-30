@@ -19,6 +19,15 @@ import dotenv from "dotenv";
 //   DATABASE_URL exportada desde otro .env cargado previamente.
 dotenv.config({ path: ".env.test", override: true });
 
+// ¿Qué? Pruebas unitarias puras: no importan la app ni la BD.
+// ¿Para qué? Poder correrlas en el job "backend" del CI, que no tiene base de datos.
+const UNIT_TESTS = [
+  "src/tests/appointments.rules.test.ts",
+  "src/tests/pets.data.test.ts",
+  "src/tests/pets.rules.test.ts",
+  "src/tests/suppliers.rules.test.ts",
+];
+
 export default defineConfig({
   test: {
     // ¿Qué? Entorno de ejecución Node.js (no browser).
@@ -31,16 +40,25 @@ export default defineConfig({
     //   archivo borra los datos que otro está usando → fallos intermitentes.
     fileParallelism: false,
 
-    // ¿Qué? Dos proyectos: integración (con BD de tests) y API (BD simulada con vi.mock).
-    // ¿Para qué? El setup.ts limpia la BD real en cada test; los tests de API no deben
-    //   necesitar Docker ni Postgres (semana 4).
+    // ¿Qué? Tres proyectos: unitarias (funciones puras), API (BD simulada con vi.mock)
+    //   e integración (BD de tests real).
+    // ¿Para qué? En el CI el job "backend" corre solo unitarias + API, sin base de datos,
+    //   y el job "integracion" corre todo con PostgreSQL como servicio. El setup.ts limpia
+    //   la BD real en cada test, así que solo lo usa el proyecto de integración.
     projects: [
+      {
+        extends: true,
+        test: {
+          name: "unitarias",
+          include: UNIT_TESTS,
+        },
+      },
       {
         extends: true,
         test: {
           name: "integracion",
           include: ["src/**/*.test.ts"],
-          exclude: ["src/tests/api/**"],
+          exclude: ["src/tests/api/**", ...UNIT_TESTS],
           setupFiles: ["./src/tests/setup.ts"],
         },
       },
