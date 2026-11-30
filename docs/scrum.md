@@ -80,11 +80,11 @@ y quien votó más bajo explican su razón y se vuelve a votar hasta llegar a co
 
 | HU | Santiago | Álvaro | Yesid | Juan | Consenso | Discusión |
 |---|---|---|---|---|---|---|
-| HU-009 Agendar cita | | | | | 13 | _p. ej.: el cupo diario y el motor de precios suben la complejidad_ |
-| HU-012 Registro de mascota | | | | | 8 | |
-| HU-016 Carrito y pedido | | | | | 8 | |
-| HU-014 Servicios y tarifario | | | | | 8 | |
-| HU-001 Registro de cliente | | | | | 5 | |
+| HU-009 Agendar cita | 13 | 13 | | | 13 | Cruza mascota, servicio, horario, cupo diario y motor de precios, y congela el precio en la cita: la HU con más reglas |
+| HU-012 Registro de mascota | 8 | 8 | | | 8 | Foto, condiciones de piel sin repetir (otra tabla con restricción única) y tamaño calculado por peso |
+| HU-016 Carrito y pedido | 5 | 8 | | | 8 | Santiago la veía resuelta con una transacción de Prisma; Álvaro recordó que el stock y el total deben quedar consistentes entre pedido e ítems |
+| HU-014 Servicios y tarifario | 8 | 5 | | | 8 | Álvaro la veía como tablas de configuración; Santiago explicó que el motor de precios combina especie, tamaño, pelaje, piel y comportamiento, y puede bloquear la cita |
+| HU-001 Registro de cliente | 5 | 5 | | | 5 | Validaciones, unicidad de email y documento, y correo de verificación con token que vence |
 | _(resto de HUs)_ | | | | | ver backlog | |
 
 > El equipo registra aquí sus votos reales. La columna "Consenso" muestra la estimación final
