@@ -79,11 +79,13 @@ export default defineConfig({
       include: ["src/**/*.ts"],
       exclude: ["src/tests/**", "src/types/**", "src/**/*.d.ts"],
       // ¿Qué? Umbral mínimo de cobertura exigido por el proyecto (80%).
+      // ¿Para qué? Aplica a los dos jobs del CI: "backend" (sin BD, usa la BD falsa de
+      //   tests/api/helpers/fakeDb.ts) e "integracion" (PostgreSQL real).
       thresholds: {
-        lines: 57,
-        statements: 56,
-        functions: 50,
-        branches: 46,
+        lines: 80,
+        statements: 80,
+        functions: 80,
+        branches: 70,
       },
     },
   },
