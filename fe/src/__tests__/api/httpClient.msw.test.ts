@@ -12,13 +12,36 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/api/axios';
-import { listMyPets } from '@/api/pets';
+import { deleteMyPet, listMyPets } from '@/api/pets';
+import type { Pet } from '@/types/pets';
 
 // ¿Qué? `*/` antepuesto a la ruta: así el handler funciona con o sin VITE_API_BASE_URL (en CI no hay .env).
 const PETS_URL = '*/pets/me';
 const REFRESH_URL = '*/auth/refresh';
 
-const PET = { id: 'p-1', name: 'Firulais', species: 'canina', skinConditions: [] };
+// ¿Qué? Mascota con la forma EXACTA que devuelve el backend real (semana 6, Santiago).
+// ¿Para qué? El handler de la semana 5 fingía solo { id, name, species, skinConditions: [] }.
+//   Contra la BD de pruebas el backend manda además clientId, talla, peso, patología por DEFAULT
+//   y cada condición de piel como { type, note } (be/src/tests/pets.contrato-front.test.ts).
+//   Tiparla como `Pet` hace que TypeScript avise si el handler vuelve a quedarse corto.
+const PET: Pet = {
+  id: '3f2b8c1e-9a4d-4c7b-8e2f-1a2b3c4d5e6f',
+  clientId: '9e640ffb-3b43-4fac-a4b5-7ae651fcb88e',
+  name: 'Firulais',
+  species: 'canina',
+  breed: null,
+  gender: null,
+  age: null,
+  weight: 12,
+  color: null,
+  size: 'mediano',
+  coatType: null,
+  behavior: null,
+  skinConditions: [{ type: 'pulgas', note: null }],
+  pathology: 'No aplica',
+  photoUrl: null,
+  createdAt: '2026-11-10T01:11:09.277Z',
+};
 
 // ¿Qué? Servidor falso de red. Tipo de doble: STUB — cada handler devuelve una respuesta fija.
 const server = setupServer();
@@ -171,5 +194,42 @@ describe('cliente HTTP — sesión vencida (401)', () => {
 
     expect(refreshSpy).not.toHaveBeenCalled();
     expect(localStorage.getItem('accessToken')).toBeNull();
+  });
+});
+
+describe('cliente HTTP — casos nuevos del backend real (semana 6, Santiago)', () => {
+  it('borrar una mascota que no existe da ApiError 404 con el mensaje real del backend', async () => {
+    // Tipo de doble: STUB — cuerpo copiado de la respuesta REAL de DELETE /pets/me/:id contra la BD
+    //   de pruebas. Antes no había handler para este caso.
+    server.use(
+      http.delete(`${PETS_URL}/:id`, () =>
+        HttpResponse.json(
+          { success: false, error: { code: 'NOT_FOUND', message: 'Mascota no encontrada.' } },
+          { status: 404 },
+        ),
+      ),
+    );
+
+    await expect(deleteMyPet('no-es-uuid')).rejects.toMatchObject({
+      name: 'ApiError',
+      status: 404,
+      code: 'NOT_FOUND',
+      message: 'Mascota no encontrada.',
+    });
+  });
+
+  it('borrar una mascota propia llama a DELETE /pets/me/:id con su id', async () => {
+    // Tipo de doble: SPY — el handler guarda el id que llegó en la URL.
+    let deletedId: string | undefined;
+    server.use(
+      http.delete(`${PETS_URL}/:id`, ({ params }) => {
+        deletedId = params.id as string;
+        return HttpResponse.json({ success: true, data: null });
+      }),
+    );
+
+    await deleteMyPet(PET.id);
+
+    expect(deletedId).toBe(PET.id);
   });
 });
