@@ -71,7 +71,9 @@ jobs:
           path: be/coverage/
           if-no-files-found: warn
 
-  # 3) INTEGRACIÓN — responsable: Álvaro. Los mismos tests + DATABASE_URL real (PostgreSQL).
+  # 3) INTEGRACIÓN — responsable: Álvaro (S8, capa BD). Todos los tests + PostgreSQL real.
+  # ¿Qué? La BD llega como "service": GitHub levanta un contenedor de PostgreSQL al lado del job.
+  # ¿Para qué? Que los tests de integración corran contra la misma BD que producción, con cero skipped.
   integracion:
     runs-on: ubuntu-latest
     defaults:
@@ -81,14 +83,17 @@ jobs:
       DATABASE_URL: postgresql://test:test@localhost:5432/groomingspa_test
     services:
       postgres:
+        # ¿Qué? La misma imagen que docker-compose.yml (producción): PostgreSQL 17.
         image: postgres:17-alpine
         env:
           POSTGRES_USER: test
           POSTGRES_PASSWORD: test
           POSTGRES_DB: groomingspa_test
         ports: ["5432:5432"]
+        # ¿Qué? El job no arranca los pasos hasta que pg_isready responde con ESTE usuario y ESTA BD.
         options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+          --health-cmd "pg_isready -U test -d groomingspa_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
       mailpit:
         image: axllent/mailpit:latest
         ports: ["1025:1025"]
@@ -97,19 +102,27 @@ jobs:
       - uses: pnpm/action-setup@v6.1.0
         with:
           version: 10.28.0
+      # ¿Qué? Caché de pnpm: la segunda corrida dice "Cache restored successfully".
       - uses: actions/setup-node@v7.0.0
         with:
           node-version: "22"
+          cache: pnpm
+          cache-dependency-path: be/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:generate
-      - run: pnpm db:migrate
-      - name: Todas las pruebas con BD real (umbral en be/vitest.config.ts)
+      - name: Versión de la BD (debe ser 17, igual que producción)
+        run: psql "$DATABASE_URL" -tAc "show server_version" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Migraciones antes de los tests
+        run: pnpm db:migrate
+      - name: Todas las pruebas con BD real, cero skipped (umbral en be/vitest.config.ts)
         run: pnpm test:coverage
-      - uses: actions/upload-artifact@v4
+      - name: Subir artefacto de cobertura del backend
+        uses: actions/upload-artifact@v4
         if: always()
         with:
           name: cobertura-integracion
           path: be/coverage/
+          retention-days: 7
           if-no-files-found: warn
 
   # 4) E2E — responsables: Yesid + Santiago. Backend en 2º plano + Playwright.
