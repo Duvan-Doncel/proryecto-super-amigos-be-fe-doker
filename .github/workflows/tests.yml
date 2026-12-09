@@ -80,7 +80,7 @@ jobs:
       run:
         working-directory: be
     env:
-      DATABASE_URL: postgresql://test:test@localhost:5432/groomingspa_test
+      DATABASE_URL: postgresql://test:test@localhost:5434/groomingspa_test
     services:
       postgres:
         # ¿Qué? La misma imagen que docker-compose.yml (producción): PostgreSQL 17.
